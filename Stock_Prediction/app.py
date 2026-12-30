@@ -12,6 +12,9 @@ import matplotlib.pyplot as plt
 from keras.models import load_model
 
 from preprocessing import load_and_clean, scale_data, create_sequences
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
 
 st.set_page_config(page_title="Stock Price Predictor", layout="wide")
 
@@ -23,11 +26,11 @@ WINDOW_SIZE = 60
 
 @st.cache_resource
 def get_model(model_type):
-    return load_model(f"models/{model_type}_model.keras")
+    return load_model(str(BASE_DIR / "models" / f"{model_type}_model.keras"))
 
 @st.cache_data
 def get_data():
-    return load_and_clean("dataset/AAPL.csv")
+    return load_and_clean(str(BASE_DIR / "dataset" / "AAPL.csv"))
 
 df = get_data()
 model = get_model(MODEL_CHOICE)
